@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金铲铲MBTI测试 - 测测你是哪种铲</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 欢迎页 -->
+        <section id="welcome-page" class="page active">
+            <div class="welcome-card">
+                <div class="logo">
+                    <span class="icon">🎮</span>
+                </div>
+                <h1 class="title">金铲铲MBTI测试</h1>
+                <p class="subtitle">测测你是哪种铲？</p>
+                <div class="description">
+                    <p>20道题目，测出你的金铲铲人格</p>
+                    <p>你是天选之子的「狗运铲」还是头铁到底的「铁铲」？</p>
+                </div>
+                <button class="btn-start" onclick="startQuiz()">开始测试</button>
+                <div class="personalities-preview">
+                    <span class="tag">16种人格</span>
+                    <span class="tag">20道题</span>
+                    <span class="tag">3分钟</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 答题页 -->
+        <section id="quiz-page" class="page">
+            <div class="quiz-container">
+                <!-- 进度条 -->
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span class="progress-text">进度</span>
+                        <span class="progress-count"><span id="current-num">1</span>/20</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- 题目区域 -->
+                <div class="question-section">
+                    <h2 class="question-text" id="question-text"></h2>
+                    <div class="options-container" id="options-container">
+                        <!-- 选项由JS动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 导航按钮 -->
+                <div class="nav-buttons">
+                    <button class="btn-prev" id="btn-prev" onclick="prevQuestion()">上一题</button>
+                    <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>下一题</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 加载页 -->
+        <section id="loading-page" class="page">
+            <div class="loading-container">
+                <div class="loading-animation">
+                    <div class="spinner"></div>
+                    <div class="loading-text">正在分析你的人格...</div>
+                </div>
+                <div class="loading-tips" id="loading-tips"></div>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section id="result-page" class="page">
+            <div class="result-container">
+                <div class="result-header">
+                    <p class="result-label">你的金铲铲人格是</p>
+                    <h1 class="result-name" id="result-name"></h1>
+                    <div class="result-tags" id="result-tags"></div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon" id="result-icon"></div>
+                    <div class="result-description" id="result-description"></div>
+                    <div class="result-quote">
+                        <span class="quote-mark">"</span>
+                        <span id="result-quote"></span>
+                        <span class="quote-mark">"</span>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn-restart" onclick="restartQuiz()">再测一次</button>
+                    <button class="btn-share" onclick="shareResult()">分享结果</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 分享提示 -->
+    <div class="share-modal" id="share-modal">
+        <div class="share-content">
+            <p>已复制结果到剪贴板！</p>
+            <button onclick="closeShareModal()">确定</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
