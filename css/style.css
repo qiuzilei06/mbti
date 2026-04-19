@@ -357,6 +357,31 @@ body {
     margin-bottom: 8px;
 }
 
+.rare-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(255, 170, 0, 0.4);
+    animation: glow 2s ease-in-out infinite alternate;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 4px 15px rgba(255, 170, 0, 0.4);
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 6px 25px rgba(255, 170, 0, 0.6);
+        transform: scale(1.02);
+    }
+}
+
 .result-name {
     font-size: 36px;
     font-weight: 800;
